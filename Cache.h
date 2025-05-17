@@ -81,7 +81,6 @@ class Cache {
         return cur_counter.ContainsInCache(comps.tag);
     }
     void LoadFromMemory(const AddressComponents& comps) {
-        auto& cur_block = blocks_[comps.index];
         auto& cur_counter = counters_[comps.index];
         auto remove_data = cur_counter.Insert(comps.tag);
         if (remove_data.prev_tag.has_value()) {

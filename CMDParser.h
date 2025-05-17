@@ -3,6 +3,7 @@
 #include <string_view>
 #include <stdlib.h>
 #include <optional>
+#include <cstring>
 
 #include "IOData.h"
 

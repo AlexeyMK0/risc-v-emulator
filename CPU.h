@@ -475,7 +475,6 @@ class CPU {
     // 0 - data, 1 - instruction
     Word ReadFromCache(Address addr, bool is_instruction = false) {
         Word ret_val = cache_.ReadWord(addr);
-        auto dec = DecomposeAddress(addr);
         UpdateHitCounters(is_instruction);
         return ret_val;
     }

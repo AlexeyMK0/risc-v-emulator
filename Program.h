@@ -5,6 +5,7 @@
 #include <bit>
 #include <fstream>
 #include <string>
+#include <cmath>
 
 #include "Constants.h"
 #include "Defines.h"
@@ -99,7 +100,7 @@ class Program {
    RateT CalcRate(size_t numerator, size_t denominator) {
       RateT res = RateT(numerator) * 100.f / RateT(denominator);
       if (res != res) {
-         res = nanf("1");
+         res = std::nanf("1");
       }
       return res;
    }
