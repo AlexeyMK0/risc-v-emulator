@@ -76,7 +76,6 @@ class Cache {
  private:
     using BlockWayIndexT = CounterT::IndexT;
     bool ContainsInCache(const AddressComponents& comps) {
-        using IndexT = CounterT::IndexT;
         auto& cur_counter = counters_[comps.index];
         return cur_counter.ContainsInCache(comps.tag);
     }
@@ -90,7 +89,6 @@ class Cache {
         ReadLineToBlock(comps, remove_data.index);
     }
     void ReadLineToBlock(const AddressComponents& comps, BlockWayIndexT way_ind) {
-        Address line_addr = CreateAddress(comps.tag, comps.index);
         auto& cur_block = blocks_[comps.index];
         auto& cur_data = cur_block.lines[way_ind].data;
         DataSequence data = mem_ptr_->GetLine(comps);
