@@ -4,9 +4,27 @@
 #include <cctype>
 #include <algorithm>
 #include <cstdlib>
+#include <optional>
+#include <sstream>
+#include <sstream>
 
 bool IsDigit(char c) {
     return std::isdigit(c);
+}
+
+std::optional<int> TryConvert(std::string_view sw, int radix = 0) {
+    int res;
+    try {
+        res = std::stoul(std::string(sw), nullptr, radix);
+    } catch(...) {
+        return std::nullopt;
+    }
+    
+    // ss >> res;
+    // if (ss.fail()) {
+    //     return std::nullopt;
+    // }
+    return res;
 }
 
 bool FileExists(std::string_view sw) {
@@ -55,16 +73,18 @@ ReturnResult<OutputData> ParseOutput(int arr_size, char** arr, int cur_ind) {
     }
     auto& val_ref = result.val;
     val_ref.file_name = arr[cur_ind];
-    if (!IsNumber(arr[cur_ind + 1])) {
+    auto begin_address_opt = TryConvert(arr[cur_ind + 1]);
+    if (!begin_address_opt) {
         result.is_ok = false;
         return result;
     }
-    val_ref.begin_address = std::strtol(arr[cur_ind + 1], nullptr, 10);
-    if (!IsNumber(arr[cur_ind + 2])) {
+    val_ref.begin_address = *begin_address_opt;
+    auto size_opt = TryConvert(arr[cur_ind + 2]);
+    if (!size_opt) {
         result.is_ok = false;
         return result;
     }
-    val_ref.size = std::strtol(arr[cur_ind + 2], nullptr, 10);
+    val_ref.size = *size_opt;
     result.args_to_skip = 3;
     result.is_ok = true;
     return result;
